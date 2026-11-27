@@ -101,16 +101,18 @@ int main(void)
   MX_USART2_UART_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
-  if (radio_init() != 0)
-  {
-    printf("Radio init FAILED\r\n");
-    return 1;
-  }
-  else
-  {
-    printf("Radio init OK\r\n");
-  }
   uint32_t count = 0;
+
+  // Test device inits here
+  printf("Scanning I2C1...\r\n");
+  for (uint8_t addr = 1; addr < 128; addr++)
+  {
+    if (HAL_I2C_IsDeviceReady(&hi2c1, addr << 1, 2, 10) == HAL_OK)
+      printf("I2C device at 0x%02X\r\n", addr);
+  }
+  printf("Scan done\r\n");
+  
+  
   /* USER CODE END 2 */
 
   /* Infinite loop */
