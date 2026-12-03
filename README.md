@@ -1,7 +1,11 @@
 # flight-controller
 
 # todo
+soon:
+- driver  for bmp388
+- hardware config and driver for gps
 
+later:
 - configure bms to allow i2c flash
 - read sensor data
 - test outputs from rf, motors
