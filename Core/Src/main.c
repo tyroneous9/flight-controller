@@ -110,7 +110,7 @@ int main(void)
     if (HAL_I2C_IsDeviceReady(&hi2c1, addr << 1, 2, 10) == HAL_OK)
       printf("I2C device at 0x%02X\r\n", addr);
   }
-  printf("Scan done\r\n");
+    printf("Scan done\r\n");
   
   
   /* USER CODE END 2 */
@@ -135,6 +135,8 @@ int main(void)
      * - No receiver yet? TX_DONE means the chip sent the packet, but not that
      *   it got through. To see the signal, an RTL-SDR dongle with GQRX/SDR#
      *   tuned to 915 MHz shows each packet as a burst of chirps. */
+    
+     /*
     char msg[32];
     int n = snprintf(msg, sizeof(msg), "count: %lu", count);
     count++;
@@ -144,6 +146,8 @@ int main(void)
       printf("TX FAILED\r\n");
     radio_print_status();
     HAL_Delay(1000);
+    */
+
   }
   /* USER CODE END 3 */
 }

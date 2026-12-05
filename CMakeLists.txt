@@ -48,7 +48,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Components/sx126x_driver/src/sx126x.c
     Components/sx126x_port/sx126x_hal.c
     Components/radio/radio.c
-    omponents/barometer/barometer.c
+    Components/barometer/barometer.c
 )
 
 # Add include paths
