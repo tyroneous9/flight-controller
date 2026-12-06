@@ -15,6 +15,8 @@
  *   - Look at Core/Inc/main.h for the style CubeMX uses.
  */
 
+#ifndef BAROMETER_H
+#define BAROMETER_H
 /*
  * TODO 2: Includes
  *   - You will need fixed-width integer types for anything you expose.
@@ -63,3 +65,6 @@
  *   and what it returns. If a function is hard to describe in one line,
  *   it is probably doing too much.
  */
+
+
+#endif //BAROMETER_H

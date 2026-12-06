@@ -3,6 +3,7 @@
 # todo
 soon:
 - driver  for bmp388
+  - reference: https://github.com/boschsensortec/BMP3_SensorAPI/tree/master
 - hardware config and driver for gps
 
 later:
