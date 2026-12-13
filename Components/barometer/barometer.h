@@ -16,6 +16,7 @@ typedef enum barometer_status_t
 typedef struct barometer_reading_t
 {
   float pressure_pa;
+  float temperature_c;
   float altitude_m;
 } barometer_reading_t;
 

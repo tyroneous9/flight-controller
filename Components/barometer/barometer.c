@@ -1,56 +1,47 @@
-/*
- * barometer.c - BMP388 barometer driver implementation
- *
- * Work through these TODOs IN ORDER and test each one before moving on
- * (printf the result over UART). If something breaks, the bug is in the
- * step you just added.
- *
- * Datasheet: docs/bmp388-datasheet.pdf
- *   3.3   Power modes
- *   3.4   Measurement flow (oversampling, IIR filter)
- *   3.5   Filter selection - recommended settings table (use the drone row)
- *   3.11  Output compensation + Table 22 (calibration coefficient layout)
- *   4.2   Memory map - keep this page open
- *   4.3   Register descriptions
- *   9     Appendix: compensation formulae reference implementation
- *
- * Answer key if stuck: Bosch BMP3_SensorAPI on GitHub (bmp3.c, bmp3_defs.h)
- */
-
-/*
- * TODO 1: Includes
- *   - Your own header, the HAL (via main.h), and math.h for altitude (powf).
- *   - If you use hi2c1 directly, it is defined in main.c: you need an
- *     extern declaration for it.
- */
+// barometer.c - BMP388 barometer driver implementation
 
 #include "barometer.h"
 #include "main.h"
 
 extern I2C_HandleTypeDef hi2c1;
 
-/*
- * TODO 2: Register address defines (private to this file)
- *   - Copy from the memory map (4.2). You need at least:
- *     CHIP_ID, ERR_REG, STATUS, pressure data start, PWR_CTRL, OSR, ODR,
- *     CONFIG, calibration data start, CMD.
- *   - Also define the expected chip ID value and the soft-reset command
- *     value (see 4.3.1 and 4.3.22).
- *   - Cross-check your addresses against bmp3_defs.h in the Bosch API.
- */
+// I2C address
+#define BAROMETER_I2C_ADDR (0x77 << 1)
 
 // Chip ID
-#define BAROMETER_I2C_ADDR (0x77 << 1)
+#define CHIP_ID 0x00
+
+// Sensor errors
+#define ERR_REG 0x02
+
+// Reading status
+#define STATUS 0x03
+
+// Oversampling settings
+#define OSR 0x1C
+
+// Output data rate settings
+#define ODR 0x1D
+
+// IIR filter coefficients
+#define CONFIG 0x1F
+
+// Calibration settings (0x31 to 0x45)
+#define CALIBRATION_DATA 0x31
+#define CALIBRATION_DATA_LEN 21
+
+// Commands
+#define CMD 0x7E
 
 /* Enables temperature/pressure measurement
    1 = enable, 0 = disable
    bit 0 = pressure, bit 1 = temperature, bits 5..4 = measurement mode */
 #define PWR_CTRL 0x1B
 
-// Pressure data is 24 bits split across three consecutive registers 
-#define PRESSURE_DATA_0 0x04
-#define PRESSURE_DATA_1 0x05
-#define PRESSURE_DATA_2 0x06
+// Pressure (0x04–0x06) + Temperature (0x07–0x09)
+#define SENSOR_DATA 0x04
+#define SENSOR_DATA_LEN 6
+
 
 /*
  * TODO 3: Low-level I2C helpers (static)
