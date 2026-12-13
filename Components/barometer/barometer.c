@@ -24,6 +24,11 @@
  *     extern declaration for it.
  */
 
+#include "barometer.h"
+#include "main.h"
+
+extern I2C_HandleTypeDef hi2c1;
+
 /*
  * TODO 2: Register address defines (private to this file)
  *   - Copy from the memory map (4.2). You need at least:
@@ -33,6 +38,19 @@
  *     value (see 4.3.1 and 4.3.22).
  *   - Cross-check your addresses against bmp3_defs.h in the Bosch API.
  */
+
+// Chip ID
+#define BAROMETER_I2C_ADDR (0x77 << 1)
+
+/* Enables temperature/pressure measurement
+   1 = enable, 0 = disable
+   bit 0 = pressure, bit 1 = temperature, bits 5..4 = measurement mode */
+#define PWR_CTRL 0x1B
+
+// Pressure data is 24 bits split across three consecutive registers 
+#define PRESSURE_DATA_0 0x04
+#define PRESSURE_DATA_1 0x05
+#define PRESSURE_DATA_2 0x06
 
 /*
  * TODO 3: Low-level I2C helpers (static)
@@ -46,6 +64,8 @@
  *
  *   TEST: read CHIP_ID and printf it. Expect 0x50.
  */
+
+
 
 /*
  * TODO 4: Soft reset
